@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Usuarios</h1>
+          <p class="muted">CRUD contra <code>/api/usuarios</code></p>
+        </div>
+        <button id="refreshBtn" class="btn">Refrescar</button>
+      </header>
+
+      <section class="card">
+        <h2>Crear usuario</h2>
+        <form id="createForm" class="form">
+          <label>
+            Nombre
+            <input name="nombre" autocomplete="name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Edad
+            <input name="edad" type="number" min="0" max="150" placeholder="(opcional)" />
+          </label>
+          <div class="formActions">
+            <button class="btn primary" type="submit">Crear</button>
+            <button class="btn" type="reset">Limpiar</button>
+          </div>
+        </form>
+        <div id="createMsg" class="msg" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Lista</h2>
+        <div class="tableWrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Edad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="usuariosTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
